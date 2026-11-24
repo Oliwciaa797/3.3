@@ -1,0 +1,76 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="450" d:DesignHeight="350"
+        x:Class="katalog.DetailsWindow"
+        Title="Szczegóły pozycji"
+        Width="460" Height="340"
+        MinWidth="400" MinHeight="300"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="24">
+        <!-- Nagłówek ekranu szczegółów -->
+        <TextBlock Grid.Row="0"
+                   Text="Szczegóły pozycji"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   Margin="0,0,0,20"/>
+
+        <!-- Zawartość szczegółów pozycji -->
+        <Border Grid.Row="1"
+                BorderBrush="#30888888"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="20"
+                Background="#08888888">
+            <StackPanel Spacing="16" VerticalAlignment="Center">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Tytuł:"
+                               FontSize="12"
+                               Opacity="0.6"/>
+                    <TextBlock x:Name="TitleTextBlock"
+                               Text="-"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+
+                <Grid ColumnDefinitions="*,*">
+                    <StackPanel Grid.Column="0" Spacing="4">
+                        <TextBlock Text="Rok wydania:"
+                                   FontSize="12"
+                                   Opacity="0.6"/>
+                        <TextBlock x:Name="YearTextBlock"
+                                   Text="-"
+                                   FontSize="16"
+                                   FontWeight="Medium"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Spacing="4">
+                        <TextBlock Text="Ocena:"
+                                   FontSize="12"
+                                   Opacity="0.6"/>
+                        <TextBlock x:Name="RatingTextBlock"
+                                   Text="-"
+                                   FontSize="16"
+                                   FontWeight="Medium"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Przycisk zamknięcia -->
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,20,0,0">
+            <Button x:Name="CloseButton"
+                    Content="Zamknij"
+                    Click="CloseButton_Click"
+                    Padding="20,8"/>
+        </StackPanel>
+    </Grid>
+</Window>
+
