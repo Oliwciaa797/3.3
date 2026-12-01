@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.IO;
 using System.Text;
 using Avalonia.Controls;
@@ -114,7 +115,7 @@ public partial class MainWindow : Window
     {
         string title = parts[0].Trim();
         int.TryParse(parts[1].Trim(), out int year);
-        double.TryParse(parts[2].Trim(), System.Globalization.CultureInfo.InvariantCulture, out double rating);
+        double.TryParse(parts[2].Trim(), CultureInfo.InvariantCulture, out double rating);
 
         return new CatalogItem
         {
@@ -165,5 +166,50 @@ public partial class MainWindow : Window
     {
         var detailsWindow = new DetailsWindow(item);
         await detailsWindow.ShowDialog(this);
+    }
+
+    private void AddItemButton_Click(object? sender, RoutedEventArgs e)
+    {
+        OpenAddItemWindow();
+    }
+
+    private async void OpenAddItemWindow()
+    {
+        var form = new AddItemWindow();
+        await form.ShowDialog(this);
+
+        if (form.AddedItem != null)
+        {
+            AddNewItem(form.AddedItem);
+        }
+    }
+
+    private void AddNewItem(CatalogItem item)
+    {
+        _items.Add(item);
+        ItemsListBox.SelectedItem = item;
+        SaveNewItemToFile(item);
+        StatusTextBlock.Text = $"Dodano nową pozycję: {item.Title}";
+    }
+
+    private void SaveNewItemToFile(CatalogItem item)
+    {
+        string filePath = GetDataFilePath();
+        string formattedLine = FormatItemForStorage(item);
+        File.AppendAllLines(filePath, new[] { formattedLine }, Encoding.UTF8);
+    }
+
+       private string FormatItemForStorage(CatalogItem item)
+    {
+        string ratingString = item.Rating.ToString(CultureInfo.InvariantCulture);
+        return $"{item.Title};{item.Year};{ratingString}";
+    }
+
+    private void OnCountClick(object? sender, RoutedEventArgs e)
+    {
+        string filePath = GetDataFilePath();
+        var lines = File.ReadAllLines(filePath);
+
+        CountText.Text = $"Pozycji w pliku: {lines.Length}";
     }
 }

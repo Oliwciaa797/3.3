@@ -1,0 +1,67 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="450" d:DesignHeight="380"
+        x:Class="katalog.AddItemWindow"
+        Title="Dodaj nową pozycję"
+        Width="460" Height="400"
+        MinWidth="400" MinHeight="350"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="24">
+        <!-- Nagłówek -->
+        <TextBlock Grid.Row="0"
+                   Text="Dodawanie nowej pozycji"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   Margin="0,0,0,15"/>
+
+        <!-- Formularz danych -->
+        <StackPanel Grid.Row="1" Spacing="12">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Tytuł:"
+                           FontWeight="Medium"/>
+                <TextBox x:Name="TitleTextBox"
+                         PlaceholderText="np. Władca Pierścieni"/>
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="Rok wydania:"
+                           FontWeight="Medium"/>
+                <TextBox x:Name="YearTextBox"
+                         PlaceholderText="np. 2001"/>
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="Ocena (1-10):"
+                           FontWeight="Medium"/>
+                <TextBox x:Name="RatingTextBox"
+                         PlaceholderText="np. 9"/>
+            </StackPanel>
+
+            <TextBlock x:Name="ErrorMessageTextBlock"
+                       Foreground="#D32F2F"
+                       FontSize="12"
+                       TextWrapping="Wrap"
+                       Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <!-- Przyciski akcji formularza -->
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="10"
+                    Margin="0,15,0,0">
+            <Button x:Name="CancelButton"
+                    Content="Anuluj"
+                    Click="CancelButton_Click"
+                    Padding="16,8"/>
+            <Button x:Name="SaveButton"
+                    Content="Dodaj pozycję"
+                    Click="SaveButton_Click"
+                    Padding="16,8"/>
+        </StackPanel>
+    </Grid>
+</Window>

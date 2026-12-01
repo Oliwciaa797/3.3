@@ -1,0 +1,1 @@
+Agent odrazu zrobił wszystko nie było żadnych poprawek.

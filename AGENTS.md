@@ -7,3 +7,4 @@
 - Wszystkie pliki w UTF-8.
 - Nie zmieniaj plików, o które nie było prośby.
 - Krótkie metody: jedna rzecz, jedna metoda.
+-Żadna metoda nie może przekraczać 20 linii.

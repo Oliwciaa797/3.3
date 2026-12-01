@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("katalog")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d9abc91c329c48759e1ab16661c24f413afc50d8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+60e06258692cdef73e8b645e1d6d19936b7dcb25")]
 [assembly: System.Reflection.AssemblyProductAttribute("katalog")]
 [assembly: System.Reflection.AssemblyTitleAttribute("katalog")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

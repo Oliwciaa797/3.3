@@ -89,3 +89,4 @@ C:\Users\Oliwia Pawlik\Desktop\2.3\3.3\katalog\obj\Debug\net10.0\refint\katalog.
 C:\Users\Oliwia Pawlik\Desktop\2.3\3.3\katalog\obj\Debug\net10.0\katalog.pdb
 C:\Users\Oliwia Pawlik\Desktop\2.3\3.3\katalog\obj\Debug\net10.0\katalog.genruntimeconfig.cache
 C:\Users\Oliwia Pawlik\Desktop\2.3\3.3\katalog\obj\Debug\net10.0\ref\katalog.dll
+C:\Users\Oliwia Pawlik\Desktop\2.3\3.3\katalog\obj\Debug\net10.0\katalog.sourcelink.json
